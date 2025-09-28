@@ -1,0 +1,142 @@
+### Test Updated Authentication System
+
+### 1. Register new user
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "jenisKelamin": "Laki-laki",
+  "username": "johndoe",
+  "noTelepon": "081234567890",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 2. Login user
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 3. Get user profile (requires authentication)
+GET http://localhost:5000/api/users/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 4. Update user profile (requires authentication)
+PUT http://localhost:5000/api/users/profile
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "John Updated",
+  "lastName": "Doe Updated",
+  "jenisKelamin": "Laki-laki",
+  "username": "johndoe_updated",
+  "noTelepon": "081234567891",
+  "email": "john.updated@example.com"
+}
+
+### 5. Change password (requires authentication)
+PUT http://localhost:5000/api/users/password
+Authorization: Bearer YOUR_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "currentPassword": "password123",
+  "newPassword": "newpassword123"
+}
+
+### 6. Verify token
+GET http://localhost:5000/api/auth/verify
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 7. Logout
+POST http://localhost:5000/api/auth/logout
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### ADMIN ENDPOINTS (Requires Admin Role)
+
+### 8. Admin - Get all users
+GET http://localhost:5000/api/admin/users
+Authorization: Bearer ADMIN_TOKEN_HERE
+
+### 9. Admin - Get user by ID
+GET http://localhost:5000/api/admin/users/USER_ID_HERE
+Authorization: Bearer ADMIN_TOKEN_HERE
+
+### 10. Admin - Create new user
+POST http://localhost:5000/api/admin/users
+Authorization: Bearer ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "jenisKelamin": "Perempuan",
+  "username": "janesmith",
+  "noTelepon": "081234567892",
+  "email": "jane@example.com",
+  "password": "password123",
+  "role": "user"
+}
+
+### 11. Admin - Update user
+PUT http://localhost:5000/api/admin/users/USER_ID_HERE
+Authorization: Bearer ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "firstName": "Jane Updated",
+  "lastName": "Smith Updated",
+  "jenisKelamin": "Perempuan",
+  "username": "janesmith_updated",
+  "noTelepon": "081234567893",
+  "email": "jane.updated@example.com",
+  "role": "admin",
+  "isActive": true
+}
+
+### 12. Admin - Toggle user status
+PATCH http://localhost:5000/api/admin/users/USER_ID_HERE/status
+Authorization: Bearer ADMIN_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "isActive": false
+}
+
+### 13. Admin - Delete user
+DELETE http://localhost:5000/api/admin/users/USER_ID_HERE
+Authorization: Bearer ADMIN_TOKEN_HERE
+
+### ERROR TESTING
+
+### 14. Test login with wrong password (should increment login attempts)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "wrongpassword"
+}
+
+### 15. Test login with inactive user
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "inactive@example.com",
+  "password": "password123"
+}
+
+### 16. Test access without token
+GET http://localhost:5000/api/users/profile
+
+### 17. Test admin endpoint without admin role
+GET http://localhost:5000/api/admin/users
+Authorization: Bearer USER_TOKEN_HERE

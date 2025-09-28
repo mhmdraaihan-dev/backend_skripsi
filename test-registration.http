@@ -1,0 +1,153 @@
+### Test User Registration via API
+
+### 1. Register Admin Account
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Admin",
+  "lastName": "System",
+  "jenisKelamin": "Laki-laki",
+  "username": "admin",
+  "noTelepon": "081234567890",
+  "email": "admin@fullsnake.com",
+  "password": "admin123"
+}
+
+### 2. Register Regular User
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "jenisKelamin": "Laki-laki",
+  "username": "johndoe",
+  "noTelepon": "081234567891",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 3. Register Another User
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "jenisKelamin": "Perempuan",
+  "username": "janesmith",
+  "noTelepon": "081234567892",
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+### 4. Register Test User
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Test",
+  "lastName": "User",
+  "jenisKelamin": "Laki-laki",
+  "username": "testuser",
+  "noTelepon": "081234567893",
+  "email": "test@example.com",
+  "password": "test123"
+}
+
+### 5. Test Login with Admin Account
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fullsnake.com",
+  "password": "admin123"
+}
+
+### 6. Test Login with Regular User
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 7. Test Login with Test User
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "test123"
+}
+
+### ERROR TESTING
+
+### 8. Test Register with Existing Email
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Duplicate",
+  "lastName": "User",
+  "jenisKelamin": "Laki-laki",
+  "username": "duplicate",
+  "noTelepon": "081234567894",
+  "email": "admin@fullsnake.com",
+  "password": "password123"
+}
+
+### 9. Test Register with Existing Username
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Duplicate",
+  "lastName": "User",
+  "jenisKelamin": "Laki-laki",
+  "username": "admin",
+  "noTelepon": "081234567895",
+  "email": "duplicate@example.com",
+  "password": "password123"
+}
+
+### 10. Test Register with Invalid Email
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Invalid",
+  "lastName": "Email",
+  "jenisKelamin": "Laki-laki",
+  "username": "invalidemail",
+  "noTelepon": "081234567896",
+  "email": "invalid-email",
+  "password": "password123"
+}
+
+### 11. Test Register with Short Password
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Short",
+  "lastName": "Password",
+  "jenisKelamin": "Laki-laki",
+  "username": "shortpass",
+  "noTelepon": "081234567897",
+  "email": "short@example.com",
+  "password": "123"
+}
+
+### 12. Test Register with Missing Fields
+POST http://localhost:5000/api/users/register
+Content-Type: application/json
+
+{
+  "firstName": "Missing",
+  "username": "missing",
+  "email": "missing@example.com",
+  "password": "password123"
+}

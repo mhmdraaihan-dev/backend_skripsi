@@ -1,0 +1,59 @@
+### Test Authentication Endpoints
+
+### 1. Register new user
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "jenisKelamin": "Laki-laki",
+  "username": "johndoe",
+  "noTelepon": "081234567890",
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 2. Login user
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "password123"
+}
+
+### 3. Verify token (replace YOUR_TOKEN_HERE with actual token from login response)
+GET http://localhost:5000/api/auth/verify
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 4. Test protected route - Get users (requires authentication)
+GET http://localhost:5000/api/users
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 5. Logout user
+POST http://localhost:5000/api/auth/logout
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 6. Test login with wrong credentials
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "john@example.com",
+  "password": "wrongpassword"
+}
+
+### 7. Test register with existing email
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Doe",
+  "jenisKelamin": "Perempuan",
+  "username": "janedoe",
+  "noTelepon": "081234567891",
+  "email": "john@example.com",
+  "password": "password123"
+}
